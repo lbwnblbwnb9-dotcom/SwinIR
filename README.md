@@ -101,6 +101,14 @@ We also provide an [online Colab demo for real-world image SR  <a href="https://
 
 We provide a PlayTorch demo [![PlayTorch Demo](https://github.com/facebookresearch/playtorch/blob/main/website/static/assets/playtorch_badge.svg)](https://playtorch.dev/snack/@playtorch/swinir/) for real-world image SR to showcase how to run the SwinIR model in mobile application built with React Native.
 
+## Local browser app for photo denoising
+
+This fork adds a small local Gradio app for color image denoising. Download this repository as a ZIP and extract it, or clone it with Git. On Windows, install Python 3.10 (64-bit), then double-click `setup_windows.bat` once and `start_windows.bat` to launch it. The app opens in your browser and listens only on `127.0.0.1`; it does not create a public link. The first run downloads the selected pretrained model from the official SwinIR release.
+
+The setup script installs the CUDA 12.6 PyTorch build. This requires a compatible NVIDIA driver. If that install fails, use the matching CUDA command from the [PyTorch installation selector](https://pytorch.org/get-started/locally/) with `.venv\Scripts\python.exe -m pip`, then install the remaining packages with `.venv\Scripts\python.exe -m pip install -r requirements-web.txt`.
+
+The available color denoising models were trained for synthetic Gaussian noise at levels 15, 25, and 50. Real camera noise can differ, so compare the result with the original and keep a copy of the original photo.
+
 ```bash
 # 001 Classical Image Super-Resolution (middle size)
 # Note that --training_patch_size is just used to differentiate two different settings in Table 2 of the paper. Images are NOT tested patch by patch.
