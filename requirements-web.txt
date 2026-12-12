@@ -1,0 +1,5 @@
+gradio>=4.44,<6
+numpy
+Pillow
+requests
+timm==0.9.12
